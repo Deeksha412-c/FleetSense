@@ -7,14 +7,13 @@ def _make_parquet(path):
     con = duckdb.connect()
     con.execute(f"""
     COPY (SELECT * FROM (VALUES
-      (1, TIMESTAMP '2025-01-01 10:00:00', TIMESTAMP '2025-01-01 10:10:00', 1, 2.0, 10, 20, 1, 12.0, 0.0, 15.0),
-      (1, TIMESTAMP '2025-01-01 11:00:00', TIMESTAMP '2025-01-01 10:50:00', 1, 2.0, 10, 20, 1, 12.0, 0.0, 15.0),
-      (1, TIMESTAMP '2025-01-02 11:00:00', TIMESTAMP '2025-01-02 11:20:00', 1, 2.0, 10, 20, 1, -5.0, 0.0, 15.0),
-      (1, TIMESTAMP '2025-01-03 11:00:00', TIMESTAMP '2025-01-03 11:20:00', 1, 2.0, 999, 20, 1, 9.0, 0.0, 12.0)
+      (1, TIMESTAMP '2025-01-01 10:00:00', TIMESTAMP '2025-01-01 10:10:00', 1, 2.0, 10, 20, 1, 12.0, 0.0, 2.0, 15.0),
+      (1, TIMESTAMP '2025-01-01 11:00:00', TIMESTAMP '2025-01-01 10:50:00', 1, 2.0, 10, 20, 1, 12.0, 0.0, 2.0, 15.0),
+      (1, TIMESTAMP '2025-01-02 11:00:00', TIMESTAMP '2025-01-02 11:20:00', 1, 2.0, 10, 20, 1, -5.0, 0.0, 2.0, 15.0),
+      (1, TIMESTAMP '2025-01-03 11:00:00', TIMESTAMP '2025-01-03 11:20:00', 1, 2.0, 999, 20, 1, 9.0, 0.0, 1.0, 12.0)
     ) t(VendorID, tpep_pickup_datetime, tpep_dropoff_datetime, passenger_count,
         trip_distance, PULocationID, DOLocationID, payment_type, fare_amount,
-        tolls_amount, total_amount)) TO '{path.as_posix()}' (FORMAT PARQUET)""")
-
+        tolls_amount, tip_amount, total_amount)) TO '{path.as_posix()}' (FORMAT PARQUET)""")
 
 def test_load_month_quarantines_and_is_idempotent(tmp_path):
     p = tmp_path / "m.parquet"

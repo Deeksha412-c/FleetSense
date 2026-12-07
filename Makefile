@@ -11,3 +11,11 @@ test:
 
 run:
 	uv run python -m fleetsense.pipeline --month 2025-01
+
+models:
+	uv run python -m fleetsense.models
+
+all: run models
+
+export:
+	uv run python -m fleetsense.export
