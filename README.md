@@ -108,3 +108,65 @@ CI (GitHub Actions) runs lint, tests and secret scanning on every push. Decision
 
 Changes go through pull requests.
 
+
+
+\# Data-quality report (D-1.4)
+
+
+
+\*\*Scope:\*\* NYC TLC yellow-taxi trips, 2025-01 to 2025-12.
+
+
+
+\## Result
+
+Rows in 48,722,602 = loaded 45,327,684 + quarantined 3,394,918 (7.0%).
+
+Reconciled per month in `run\_log` (all 12 months `ok = true`).
+
+
+
+\## Checks run (all in `pipeline.py`)
+
+| Check | Reason code |
+
+|---|---|
+
+| Schema: required columns present | pandera, fails the run |
+
+| Pickup or drop-off missing | NULL\_TIMESTAMP |
+
+| Drop-off not after pickup | DROPOFF\_NOT\_AFTER\_PICKUP |
+
+| Pickup outside the file's month | PICKUP\_OUTSIDE\_MONTH |
+
+| Negative fare | NEGATIVE\_FARE |
+
+| Negative distance | NEGATIVE\_DISTANCE |
+
+| Zone ID missing or not in the lookup | UNKNOWN\_ZONE |
+
+
+
+\## Quarantined records by reason
+
+<paste the table from quarantine\_reasons.csv>
+
+
+
+\## Quarantine rate by month
+
+Ranges from 2.5% (December) to 10.9% (November). <one sentence on why, after you look at the reasons by month>
+
+
+
+\## Anomalies kept in the warehouse
+
+<paste counts from anomalies\_in\_clean\_data.csv>. See `docs/decisions/0001-anomalies.md`.
+
+
+
+\## Limitations
+
+Validation rules are logical, not statistical, so unusual but valid trips remain.
+
