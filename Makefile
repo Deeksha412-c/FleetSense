@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup lint test run models validate features baseline train districts shifts evaluate serve-prep serve export eda all
+.PHONY: help setup lint test run models validate features baseline train districts shifts evaluate serve-prep serve export eda all phase2
 
 help:  ## Show this list of commands
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -53,3 +53,5 @@ eda:  ## Build exploratory charts and tables
 	uv run python -m fleetsense.eda
 
 all: run models  ## Rebuild the warehouse from raw data
+
+phase2: validate features baseline train districts shifts evaluate serve-prep  ## Rebuild full Phase 2 forecasting pipeline and serving cache

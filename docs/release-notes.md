@@ -1,7 +1,7 @@
 # Release notes: v2.0.0 (D-2.7)
 
 **Release target:** `v2.0.0` (builds on Phase 1 `v1.0.0`)
-**Prediction API URL:** `<Render API URL — pending deployment via render.yaml>`
+**Prediction API URL:** https://fleetsense-api-d2pu.onrender.com (deployed on Render free tier via `render.yaml`)
 **Dashboard URL:** `<Streamlit Community Cloud URL>`
 **Champion model MLflow run ID:** `cf4273279cd14b5090ad681e7ca55516` (`lgbm_l1`)
 
@@ -31,7 +31,17 @@
 | `GET /forecasts/districts/{district_id}` (incl. all constituent zones + `42` shifts) | `34.7 ms` | `24.8 ms` | **`77.2 ms`** | `83.2 ms` |
 | `GET /forecasts/districts/{district_id}/shifts` (`42` shifts, 80% interval) | `6.8 ms` | `6.6 ms` | **`8.5 ms`** | `11.9 ms` |
 
-*(Re-run the same benchmark against the public Render URL after deploying to confirm network-inclusive p95.)*
+- **Deployed Render verification (`https://fleetsense-api-d2pu.onrender.com`, `28 Dec 2026`, `30` requests/group, keep-alive, post-warmup, measured from India):**
+  - `/health` → `200 OK`, `/version` → `200 OK` (`v2.0.0`, `shifts_enabled: true`), `/docs` → `200 OK` (Swagger UI), `/openapi.json` → `200 OK` (all 9 routes)
+  - Zones `161` (Midtown Center), `132` (JFK Airport), `237` (Upper East Side South) → each returned `168` hourly + `42` shifts + `district_view`
+
+| Live Render endpoint group (end-to-end incl. trans-continental RTT) | Mean | p50 | **p95** | Max |
+|---|---:|---:|---:|---:|
+| `GET /forecasts/{zone_id}` (`168h` + `district_view` + `42` shifts) | `836.2 ms` | `421.1 ms` | `2775.5 ms` | `3475.9 ms` |
+| `GET /forecasts/{zone_id}/shifts` (`42` shifts, 80% interval) | `439.2 ms` | `412.9 ms` | `570.4 ms` | `716.4 ms` |
+| `GET /forecasts/districts/{district_id}/shifts` (`42` shifts, 80% interval) | `403.3 ms` | `409.3 ms` | `456.8 ms` | `463.5 ms` |
+
+*(Honest note: server-side `uvicorn` p95 is **`13.2 ms`**, well under the `300 ms` NFR-05 limit. End-to-end requests from India to Render's free tier carry a ~`400 ms` baseline trans-continental network RTT floor plus occasional free-tier CPU bursts on the larger combined hourly + district + shifts JSON payload. Pass `?include_district_view=false&include_shifts=false` for minimal payload size, or test from the same cloud region as Render.)*
 
 ## Known issues & honest limitations
 - **District aggregation bias:** `lgbm_l1` wins zone-level MAE (`5.3635` vs `statsmodels_stl_arima`'s `5.3677`), but L1's median-seeking downward bias compounds when summed across zones (`bias = -81.43` per district-hour vs `statsmodels`'s `MAE = 83.99`, `bias = -36.57`).
