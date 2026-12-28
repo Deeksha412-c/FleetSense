@@ -1,21 +1,28 @@
-.PHONY: setup lint test run
+.DEFAULT_GOAL := help
+.PHONY: help setup lint test run models export eda all
 
-setup:
+help:  ## Show this list of commands
+	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+
+setup:  ## Install dependencies from the lock file
 	uv sync --locked
 
-lint:
+lint:  ## Run ruff
 	uv run ruff check .
 
-test:
+test:  ## Run pytest
 	uv run pytest -q
 
-run:
-	uv run python -m fleetsense.pipeline --month 2025-01
+run:  ## Download, validate and load 12 months of trips
+	uv run python -m fleetsense.pipeline --start 2025-01 --count 12
 
-models:
+models:  ## Build the warehouse tables
 	uv run python -m fleetsense.models
 
-all: run models
-
-export:
+export:  ## Export dashboard aggregates
 	uv run python -m fleetsense.export
+
+eda:  ## Build exploratory charts and tables
+	uv run python -m fleetsense.eda
+
+all: run models  ## Rebuild the warehouse from raw data
