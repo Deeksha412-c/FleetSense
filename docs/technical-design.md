@@ -86,7 +86,15 @@ Per PRD Section 4.2 (CR-2), MetroCab operations plans in **four-hour shifts**:
 
 ### 2.3 Client-Specific Requirement (FR-2.08 / AC-2.5)
 
-> **Action required before mentor sign-off:** Copy the team's assigned *"Your client"* business question from the LogicVeda Team Workspace here, and define its target variable, evaluation metric, automated test, and model-card section. This requirement is not present in the base PRD PDF or repository.
+> **Your client business question:** *"We plan couriers by district, not by taxi zone. Please add a district mapping table, roll the zone forecasts up to districts, and make the API return both views, because my shift leads only think in districts."*
+
+- **Target column:** `district_trips` — the sum of validated `trips` across all constituent `zone_id` values mapped to each `district_id` in [zone_districts.csv](../src/fleetsense/reference/zone_districts.csv) (`zone_district_map` / `dim_districts` in DuckDB: **265** TLC taxi zones mapped cleanly to **11** courier districts — 5 Manhattan districts, 4 outer boroughs, `airports`, and `special_unassigned`), evaluated at `(district_id, pickup_hour)` over the same 7-day (`168`-hour) horizon.
+- **Evaluation reported:** District-level **MAE, RMSE, WAPE, bias, and relative MAE skill vs. `seasonal_naive_168h`** across all 4 rolling-origin folds (overall and per `district_id`), plus exact sum reconciliation (`sum(district forecasts) == sum(constituent zone forecasts)`).
+- **Reproducible analysis & tests:**
+  - Script: `uv run python -m fleetsense.districts` (`make districts`, [districts.py](../src/fleetsense/districts.py)) writes `reports/tables/district_forecast_summary.csv` and `reports/tables/district_forecast_eval.csv`.
+  - Automated tests: [test_districts.py](../tests/test_districts.py) (mapping completeness, exact sum conservation, unmapped-zone rejection, DuckDB materialization) and [test_api.py](../tests/test_api.py) (verifies both `/forecasts/{zone_id}` and `/forecasts/districts/{district_id}` return both views and reconcile).
+  - API serving: `GET /forecasts/{zone_id}` returns the zone hourly forecast plus `district_view`; `GET /forecasts/districts/{district_id}` returns `district_hourly` plus constituent `zones[]`.
+- **Current backtest result (4 folds, `district_trips` per district-hour):** `seasonal_naive_168h` MAE `114.4693` (bias `-66.93`) | `lgbm_l1` MAE `102.5506` (`+10.41%`, bias `-81.43`) | `lgbm_poisson` MAE `101.8413` (`+11.03%`, bias `-66.55`) | **`statsmodels_stl_arima` MAE `83.9856` (`+26.63%`, bias `-36.57`)**. Note: L1's median-seeking negative bias compounds when summed across 19–67 zones per district; flagged for a `v2.1` mean-calibrated / hierarchical district model.
 
 ### 2.4 Evaluation Metrics and Reporting Segments
 
@@ -439,7 +447,7 @@ All runs (baseline, LightGBM candidates, statistical candidates, final selected 
 | **FR-2.05** (MLflow tracking) | Section 5.3 | Parameters, data version, metrics, artifacts |
 | **FR-2.06** (FastAPI 7-day forecast + OpenAPI) | Section 6 | `pytest` API tests + `/docs` + p95 `< 300 ms` |
 | **FR-2.07** (Model card) | Sections 2, 4.4, 7 | Drafted after backtest using segments & limitations |
-| **FR-2.08 / AC-2.5** (Client-specific req) | Section 2.3 | **Pending team input from LogicVeda** |
+| **FR-2.08 / AC-2.5** (Client-specific req) | Section 2.3 | `make districts` (`district_forecast_*.csv`), `tests/test_districts.py`, `tests/test_api.py` |
 | **CR-2 / AC-2.4** (4-hour shifts + intervals) | Sections 2.2, 5.2, 6.4 | API shift payload + reported empirical coverage |
 | **NFR-03 / AC-2.2** (No leakage) | Sections 3.1–3.4, 4.3 | Feature audit + truncation-invariance test |
 | **NFR-05 / AC-2.3** (Performance) | Sections 4, 6.1, 6.5 | `< 15 min` pipeline; `< 300 ms` p95 API |
@@ -450,7 +458,7 @@ All runs (baseline, LightGBM candidates, statistical candidates, final selected 
 
 | Version | Date | Author | Summary |
 |---|---|---|---|
-| 1.0 (Draft) | 28 Dec 2026 | Team (FleetSense) | Initial Phase 2 technical design covering targets, zero-leakage features, 4-fold + holdout split plan, seasonal-naive baseline, CR-2 shift intervals, and FastAPI contract. |
+| 1.1 (Draft) | 28 Dec 2026 | Team (FleetSense) | Populated Section 2.3 (client district-level target, evaluation, reproducible script, tests, and aggregation bias note). |
 
 ---
 
