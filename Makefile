@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup lint test run models validate features baseline train export eda all
+.PHONY: help setup lint test run models validate features baseline train districts evaluate serve-prep serve export eda all
 
 help:  ## Show this list of commands
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -30,6 +30,18 @@ baseline:  ## Score seasonal-naive baseline across rolling-origin folds and log 
 
 train:  ## Train LightGBM and statsmodels models, compare vs seasonal-naive, log to MLflow
 	uv run python -m fleetsense.train
+
+districts:  ## Materialize courier district tables and rolled-up forecast evaluation
+	uv run python -m fleetsense.districts
+
+evaluate:  ## Generate segmented evaluation report with losing segments named
+	uv run python -m fleetsense.evaluate
+
+serve-prep:  ## Build compact history cache and metadata for FastAPI serving
+	uv run python -m fleetsense.serving
+
+serve:  ## Start the FastAPI prediction API locally (zone + district views)
+	uv run uvicorn fleetsense.api:app --host 127.0.0.1 --port 8000
 
 export:  ## Export dashboard aggregates
 	uv run python -m fleetsense.export

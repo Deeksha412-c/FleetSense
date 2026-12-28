@@ -1,0 +1,266 @@
+zone_id,borough,zone,service_zone,district_id,district_name,district_group
+1,EWR,Newark Airport,EWR,airports,"Airports (JFK, LGA, EWR)",Airport Hubs
+2,Queens,Jamaica Bay,Boro Zone,queens,Queens,Queens
+3,Bronx,Allerton/Pelham Gardens,Boro Zone,bronx,Bronx,Bronx
+4,Manhattan,Alphabet City,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+5,Staten Island,Arden Heights,Boro Zone,staten_island,Staten Island,Staten Island
+6,Staten Island,Arrochar/Fort Wadsworth,Boro Zone,staten_island,Staten Island,Staten Island
+7,Queens,Astoria,Boro Zone,queens,Queens,Queens
+8,Queens,Astoria Park,Boro Zone,queens,Queens,Queens
+9,Queens,Auburndale,Boro Zone,queens,Queens,Queens
+10,Queens,Baisley Park,Boro Zone,queens,Queens,Queens
+11,Brooklyn,Bath Beach,Boro Zone,brooklyn,Brooklyn,Brooklyn
+12,Manhattan,Battery Park,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+13,Manhattan,Battery Park City,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+14,Brooklyn,Bay Ridge,Boro Zone,brooklyn,Brooklyn,Brooklyn
+15,Queens,Bay Terrace/Fort Totten,Boro Zone,queens,Queens,Queens
+16,Queens,Bayside,Boro Zone,queens,Queens,Queens
+17,Brooklyn,Bedford,Boro Zone,brooklyn,Brooklyn,Brooklyn
+18,Bronx,Bedford Park,Boro Zone,bronx,Bronx,Bronx
+19,Queens,Bellerose,Boro Zone,queens,Queens,Queens
+20,Bronx,Belmont,Boro Zone,bronx,Bronx,Bronx
+21,Brooklyn,Bensonhurst East,Boro Zone,brooklyn,Brooklyn,Brooklyn
+22,Brooklyn,Bensonhurst West,Boro Zone,brooklyn,Brooklyn,Brooklyn
+23,Staten Island,Bloomfield/Emerson Hill,Boro Zone,staten_island,Staten Island,Staten Island
+24,Manhattan,Bloomingdale,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+25,Brooklyn,Boerum Hill,Boro Zone,brooklyn,Brooklyn,Brooklyn
+26,Brooklyn,Borough Park,Boro Zone,brooklyn,Brooklyn,Brooklyn
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,Boro Zone,queens,Queens,Queens
+28,Queens,Briarwood/Jamaica Hills,Boro Zone,queens,Queens,Queens
+29,Brooklyn,Brighton Beach,Boro Zone,brooklyn,Brooklyn,Brooklyn
+30,Queens,Broad Channel,Boro Zone,queens,Queens,Queens
+31,Bronx,Bronx Park,Boro Zone,bronx,Bronx,Bronx
+32,Bronx,Bronxdale,Boro Zone,bronx,Bronx,Bronx
+33,Brooklyn,Brooklyn Heights,Boro Zone,brooklyn,Brooklyn,Brooklyn
+34,Brooklyn,Brooklyn Navy Yard,Boro Zone,brooklyn,Brooklyn,Brooklyn
+35,Brooklyn,Brownsville,Boro Zone,brooklyn,Brooklyn,Brooklyn
+36,Brooklyn,Bushwick North,Boro Zone,brooklyn,Brooklyn,Brooklyn
+37,Brooklyn,Bushwick South,Boro Zone,brooklyn,Brooklyn,Brooklyn
+38,Queens,Cambria Heights,Boro Zone,queens,Queens,Queens
+39,Brooklyn,Canarsie,Boro Zone,brooklyn,Brooklyn,Brooklyn
+40,Brooklyn,Carroll Gardens,Boro Zone,brooklyn,Brooklyn,Brooklyn
+41,Manhattan,Central Harlem,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+42,Manhattan,Central Harlem North,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+43,Manhattan,Central Park,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+44,Staten Island,Charleston/Tottenville,Boro Zone,staten_island,Staten Island,Staten Island
+45,Manhattan,Chinatown,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+46,Bronx,City Island,Boro Zone,bronx,Bronx,Bronx
+47,Bronx,Claremont/Bathgate,Boro Zone,bronx,Bronx,Bronx
+48,Manhattan,Clinton East,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+49,Brooklyn,Clinton Hill,Boro Zone,brooklyn,Brooklyn,Brooklyn
+50,Manhattan,Clinton West,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+51,Bronx,Co-Op City,Boro Zone,bronx,Bronx,Bronx
+52,Brooklyn,Cobble Hill,Boro Zone,brooklyn,Brooklyn,Brooklyn
+53,Queens,College Point,Boro Zone,queens,Queens,Queens
+54,Brooklyn,Columbia Street,Boro Zone,brooklyn,Brooklyn,Brooklyn
+55,Brooklyn,Coney Island,Boro Zone,brooklyn,Brooklyn,Brooklyn
+56,Queens,Corona,Boro Zone,queens,Queens,Queens
+57,Queens,Corona,Boro Zone,queens,Queens,Queens
+58,Bronx,Country Club,Boro Zone,bronx,Bronx,Bronx
+59,Bronx,Crotona Park,Boro Zone,bronx,Bronx,Bronx
+60,Bronx,Crotona Park East,Boro Zone,bronx,Bronx,Bronx
+61,Brooklyn,Crown Heights North,Boro Zone,brooklyn,Brooklyn,Brooklyn
+62,Brooklyn,Crown Heights South,Boro Zone,brooklyn,Brooklyn,Brooklyn
+63,Brooklyn,Cypress Hills,Boro Zone,brooklyn,Brooklyn,Brooklyn
+64,Queens,Douglaston,Boro Zone,queens,Queens,Queens
+65,Brooklyn,Downtown Brooklyn/MetroTech,Boro Zone,brooklyn,Brooklyn,Brooklyn
+66,Brooklyn,DUMBO/Vinegar Hill,Boro Zone,brooklyn,Brooklyn,Brooklyn
+67,Brooklyn,Dyker Heights,Boro Zone,brooklyn,Brooklyn,Brooklyn
+68,Manhattan,East Chelsea,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+69,Bronx,East Concourse/Concourse Village,Boro Zone,bronx,Bronx,Bronx
+70,Queens,East Elmhurst,Boro Zone,queens,Queens,Queens
+71,Brooklyn,East Flatbush/Farragut,Boro Zone,brooklyn,Brooklyn,Brooklyn
+72,Brooklyn,East Flatbush/Remsen Village,Boro Zone,brooklyn,Brooklyn,Brooklyn
+73,Queens,East Flushing,Boro Zone,queens,Queens,Queens
+74,Manhattan,East Harlem North,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+75,Manhattan,East Harlem South,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+76,Brooklyn,East New York,Boro Zone,brooklyn,Brooklyn,Brooklyn
+77,Brooklyn,East New York/Pennsylvania Avenue,Boro Zone,brooklyn,Brooklyn,Brooklyn
+78,Bronx,East Tremont,Boro Zone,bronx,Bronx,Bronx
+79,Manhattan,East Village,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+80,Brooklyn,East Williamsburg,Boro Zone,brooklyn,Brooklyn,Brooklyn
+81,Bronx,Eastchester,Boro Zone,bronx,Bronx,Bronx
+82,Queens,Elmhurst,Boro Zone,queens,Queens,Queens
+83,Queens,Elmhurst/Maspeth,Boro Zone,queens,Queens,Queens
+84,Staten Island,Eltingville/Annadale/Prince's Bay,Boro Zone,staten_island,Staten Island,Staten Island
+85,Brooklyn,Erasmus,Boro Zone,brooklyn,Brooklyn,Brooklyn
+86,Queens,Far Rockaway,Boro Zone,queens,Queens,Queens
+87,Manhattan,Financial District North,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+88,Manhattan,Financial District South,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+89,Brooklyn,Flatbush/Ditmas Park,Boro Zone,brooklyn,Brooklyn,Brooklyn
+90,Manhattan,Flatiron,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+91,Brooklyn,Flatlands,Boro Zone,brooklyn,Brooklyn,Brooklyn
+92,Queens,Flushing,Boro Zone,queens,Queens,Queens
+93,Queens,Flushing Meadows-Corona Park,Boro Zone,queens,Queens,Queens
+94,Bronx,Fordham South,Boro Zone,bronx,Bronx,Bronx
+95,Queens,Forest Hills,Boro Zone,queens,Queens,Queens
+96,Queens,Forest Park/Highland Park,Boro Zone,queens,Queens,Queens
+97,Brooklyn,Fort Greene,Boro Zone,brooklyn,Brooklyn,Brooklyn
+98,Queens,Fresh Meadows,Boro Zone,queens,Queens,Queens
+99,Staten Island,Freshkills Park,Boro Zone,staten_island,Staten Island,Staten Island
+100,Manhattan,Garment District,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+101,Queens,Glen Oaks,Boro Zone,queens,Queens,Queens
+102,Queens,Glendale,Boro Zone,queens,Queens,Queens
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+106,Brooklyn,Gowanus,Boro Zone,brooklyn,Brooklyn,Brooklyn
+107,Manhattan,Gramercy,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+108,Brooklyn,Gravesend,Boro Zone,brooklyn,Brooklyn,Brooklyn
+109,Staten Island,Great Kills,Boro Zone,staten_island,Staten Island,Staten Island
+110,Staten Island,Great Kills Park,Boro Zone,staten_island,Staten Island,Staten Island
+111,Brooklyn,Green-Wood Cemetery,Boro Zone,brooklyn,Brooklyn,Brooklyn
+112,Brooklyn,Greenpoint,Boro Zone,brooklyn,Brooklyn,Brooklyn
+113,Manhattan,Greenwich Village North,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+114,Manhattan,Greenwich Village South,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+115,Staten Island,Grymes Hill/Clifton,Boro Zone,staten_island,Staten Island,Staten Island
+116,Manhattan,Hamilton Heights,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+117,Queens,Hammels/Arverne,Boro Zone,queens,Queens,Queens
+118,Staten Island,Heartland Village/Todt Hill,Boro Zone,staten_island,Staten Island,Staten Island
+119,Bronx,Highbridge,Boro Zone,bronx,Bronx,Bronx
+120,Manhattan,Highbridge Park,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+121,Queens,Hillcrest/Pomonok,Boro Zone,queens,Queens,Queens
+122,Queens,Hollis,Boro Zone,queens,Queens,Queens
+123,Brooklyn,Homecrest,Boro Zone,brooklyn,Brooklyn,Brooklyn
+124,Queens,Howard Beach,Boro Zone,queens,Queens,Queens
+125,Manhattan,Hudson Sq,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+126,Bronx,Hunts Point,Boro Zone,bronx,Bronx,Bronx
+127,Manhattan,Inwood,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+128,Manhattan,Inwood Hill Park,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+129,Queens,Jackson Heights,Boro Zone,queens,Queens,Queens
+130,Queens,Jamaica,Boro Zone,queens,Queens,Queens
+131,Queens,Jamaica Estates,Boro Zone,queens,Queens,Queens
+132,Queens,JFK Airport,Airports,airports,"Airports (JFK, LGA, EWR)",Airport Hubs
+133,Brooklyn,Kensington,Boro Zone,brooklyn,Brooklyn,Brooklyn
+134,Queens,Kew Gardens,Boro Zone,queens,Queens,Queens
+135,Queens,Kew Gardens Hills,Boro Zone,queens,Queens,Queens
+136,Bronx,Kingsbridge Heights,Boro Zone,bronx,Bronx,Bronx
+137,Manhattan,Kips Bay,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+138,Queens,LaGuardia Airport,Airports,airports,"Airports (JFK, LGA, EWR)",Airport Hubs
+139,Queens,Laurelton,Boro Zone,queens,Queens,Queens
+140,Manhattan,Lenox Hill East,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+141,Manhattan,Lenox Hill West,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+142,Manhattan,Lincoln Square East,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+143,Manhattan,Lincoln Square West,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+144,Manhattan,Little Italy/NoLiTa,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+145,Queens,Long Island City/Hunters Point,Boro Zone,queens,Queens,Queens
+146,Queens,Long Island City/Queens Plaza,Boro Zone,queens,Queens,Queens
+147,Bronx,Longwood,Boro Zone,bronx,Bronx,Bronx
+148,Manhattan,Lower East Side,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+149,Brooklyn,Madison,Boro Zone,brooklyn,Brooklyn,Brooklyn
+150,Brooklyn,Manhattan Beach,Boro Zone,brooklyn,Brooklyn,Brooklyn
+151,Manhattan,Manhattan Valley,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+152,Manhattan,Manhattanville,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+153,Manhattan,Marble Hill,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+154,Brooklyn,Marine Park/Floyd Bennett Field,Boro Zone,brooklyn,Brooklyn,Brooklyn
+155,Brooklyn,Marine Park/Mill Basin,Boro Zone,brooklyn,Brooklyn,Brooklyn
+156,Staten Island,Mariners Harbor,Boro Zone,staten_island,Staten Island,Staten Island
+157,Queens,Maspeth,Boro Zone,queens,Queens,Queens
+158,Manhattan,Meatpacking/West Village West,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+159,Bronx,Melrose South,Boro Zone,bronx,Bronx,Bronx
+160,Queens,Middle Village,Boro Zone,queens,Queens,Queens
+161,Manhattan,Midtown Center,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+162,Manhattan,Midtown East,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+163,Manhattan,Midtown North,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+164,Manhattan,Midtown South,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+165,Brooklyn,Midwood,Boro Zone,brooklyn,Brooklyn,Brooklyn
+166,Manhattan,Morningside Heights,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+167,Bronx,Morrisania/Melrose,Boro Zone,bronx,Bronx,Bronx
+168,Bronx,Mott Haven/Port Morris,Boro Zone,bronx,Bronx,Bronx
+169,Bronx,Mount Hope,Boro Zone,bronx,Bronx,Bronx
+170,Manhattan,Murray Hill,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+171,Queens,Murray Hill-Queens,Boro Zone,queens,Queens,Queens
+172,Staten Island,New Dorp/Midland Beach,Boro Zone,staten_island,Staten Island,Staten Island
+173,Queens,North Corona,Boro Zone,queens,Queens,Queens
+174,Bronx,Norwood,Boro Zone,bronx,Bronx,Bronx
+175,Queens,Oakland Gardens,Boro Zone,queens,Queens,Queens
+176,Staten Island,Oakwood,Boro Zone,staten_island,Staten Island,Staten Island
+177,Brooklyn,Ocean Hill,Boro Zone,brooklyn,Brooklyn,Brooklyn
+178,Brooklyn,Ocean Parkway South,Boro Zone,brooklyn,Brooklyn,Brooklyn
+179,Queens,Old Astoria,Boro Zone,queens,Queens,Queens
+180,Queens,Ozone Park,Boro Zone,queens,Queens,Queens
+181,Brooklyn,Park Slope,Boro Zone,brooklyn,Brooklyn,Brooklyn
+182,Bronx,Parkchester,Boro Zone,bronx,Bronx,Bronx
+183,Bronx,Pelham Bay,Boro Zone,bronx,Bronx,Bronx
+184,Bronx,Pelham Bay Park,Boro Zone,bronx,Bronx,Bronx
+185,Bronx,Pelham Parkway,Boro Zone,bronx,Bronx,Bronx
+186,Manhattan,Penn Station/Madison Sq West,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+187,Staten Island,Port Richmond,Boro Zone,staten_island,Staten Island,Staten Island
+188,Brooklyn,Prospect-Lefferts Gardens,Boro Zone,brooklyn,Brooklyn,Brooklyn
+189,Brooklyn,Prospect Heights,Boro Zone,brooklyn,Brooklyn,Brooklyn
+190,Brooklyn,Prospect Park,Boro Zone,brooklyn,Brooklyn,Brooklyn
+191,Queens,Queens Village,Boro Zone,queens,Queens,Queens
+192,Queens,Queensboro Hill,Boro Zone,queens,Queens,Queens
+193,Queens,Queensbridge/Ravenswood,Boro Zone,queens,Queens,Queens
+194,Manhattan,Randalls Island,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+195,Brooklyn,Red Hook,Boro Zone,brooklyn,Brooklyn,Brooklyn
+196,Queens,Rego Park,Boro Zone,queens,Queens,Queens
+197,Queens,Richmond Hill,Boro Zone,queens,Queens,Queens
+198,Queens,Ridgewood,Boro Zone,queens,Queens,Queens
+199,Bronx,Rikers Island,Boro Zone,bronx,Bronx,Bronx
+200,Bronx,Riverdale/North Riverdale/Fieldston,Boro Zone,bronx,Bronx,Bronx
+201,Queens,Rockaway Park,Boro Zone,queens,Queens,Queens
+202,Manhattan,Roosevelt Island,Boro Zone,manhattan_ues,Upper East Side,Manhattan
+203,Queens,Rosedale,Boro Zone,queens,Queens,Queens
+204,Staten Island,Rossville/Woodrow,Boro Zone,staten_island,Staten Island,Staten Island
+205,Queens,Saint Albans,Boro Zone,queens,Queens,Queens
+206,Staten Island,Saint George/New Brighton,Boro Zone,staten_island,Staten Island,Staten Island
+207,Queens,Saint Michaels Cemetery/Woodside,Boro Zone,queens,Queens,Queens
+208,Bronx,Schuylerville/Edgewater Park,Boro Zone,bronx,Bronx,Bronx
+209,Manhattan,Seaport,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+210,Brooklyn,Sheepshead Bay,Boro Zone,brooklyn,Brooklyn,Brooklyn
+211,Manhattan,SoHo,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+212,Bronx,Soundview/Bruckner,Boro Zone,bronx,Bronx,Bronx
+213,Bronx,Soundview/Castle Hill,Boro Zone,bronx,Bronx,Bronx
+214,Staten Island,South Beach/Dongan Hills,Boro Zone,staten_island,Staten Island,Staten Island
+215,Queens,South Jamaica,Boro Zone,queens,Queens,Queens
+216,Queens,South Ozone Park,Boro Zone,queens,Queens,Queens
+217,Brooklyn,South Williamsburg,Boro Zone,brooklyn,Brooklyn,Brooklyn
+218,Queens,Springfield Gardens North,Boro Zone,queens,Queens,Queens
+219,Queens,Springfield Gardens South,Boro Zone,queens,Queens,Queens
+220,Bronx,Spuyten Duyvil/Kingsbridge,Boro Zone,bronx,Bronx,Bronx
+221,Staten Island,Stapleton,Boro Zone,staten_island,Staten Island,Staten Island
+222,Brooklyn,Starrett City,Boro Zone,brooklyn,Brooklyn,Brooklyn
+223,Queens,Steinway,Boro Zone,queens,Queens,Queens
+224,Manhattan,Stuy Town/Peter Cooper Village,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+225,Brooklyn,Stuyvesant Heights,Boro Zone,brooklyn,Brooklyn,Brooklyn
+226,Queens,Sunnyside,Boro Zone,queens,Queens,Queens
+227,Brooklyn,Sunset Park East,Boro Zone,brooklyn,Brooklyn,Brooklyn
+228,Brooklyn,Sunset Park West,Boro Zone,brooklyn,Brooklyn,Brooklyn
+229,Manhattan,Sutton Place/Turtle Bay North,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+230,Manhattan,Times Sq/Theatre District,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+231,Manhattan,TriBeCa/Civic Center,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+232,Manhattan,Two Bridges/Seward Park,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+233,Manhattan,UN/Turtle Bay South,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+234,Manhattan,Union Sq,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+235,Bronx,University Heights/Morris Heights,Boro Zone,bronx,Bronx,Bronx
+236,Manhattan,Upper East Side North,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+237,Manhattan,Upper East Side South,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+238,Manhattan,Upper West Side North,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+239,Manhattan,Upper West Side South,Yellow Zone,manhattan_uws,Upper West Side,Manhattan
+240,Bronx,Van Cortlandt Park,Boro Zone,bronx,Bronx,Bronx
+241,Bronx,Van Cortlandt Village,Boro Zone,bronx,Bronx,Bronx
+242,Bronx,Van Nest/Morris Park,Boro Zone,bronx,Bronx,Bronx
+243,Manhattan,Washington Heights North,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+244,Manhattan,Washington Heights South,Boro Zone,manhattan_upper,Upper Manhattan,Manhattan
+245,Staten Island,West Brighton,Boro Zone,staten_island,Staten Island,Staten Island
+246,Manhattan,West Chelsea/Hudson Yards,Yellow Zone,manhattan_midtown,Midtown Manhattan,Manhattan
+247,Bronx,West Concourse,Boro Zone,bronx,Bronx,Bronx
+248,Bronx,West Farms/Bronx River,Boro Zone,bronx,Bronx,Bronx
+249,Manhattan,West Village,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+250,Bronx,Westchester Village/Unionport,Boro Zone,bronx,Bronx,Bronx
+251,Staten Island,Westerleigh,Boro Zone,staten_island,Staten Island,Staten Island
+252,Queens,Whitestone,Boro Zone,queens,Queens,Queens
+253,Queens,Willets Point,Boro Zone,queens,Queens,Queens
+254,Bronx,Williamsbridge/Olinville,Boro Zone,bronx,Bronx,Bronx
+255,Brooklyn,Williamsburg (North Side),Boro Zone,brooklyn,Brooklyn,Brooklyn
+256,Brooklyn,Williamsburg (South Side),Boro Zone,brooklyn,Brooklyn,Brooklyn
+257,Brooklyn,Windsor Terrace,Boro Zone,brooklyn,Brooklyn,Brooklyn
+258,Queens,Woodhaven,Boro Zone,queens,Queens,Queens
+259,Bronx,Woodlawn/Wakefield,Boro Zone,bronx,Bronx,Bronx
+260,Queens,Woodside,Boro Zone,queens,Queens,Queens
+261,Manhattan,World Trade Center,Yellow Zone,manhattan_lower,Lower Manhattan,Manhattan
+262,Manhattan,Yorkville East,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+263,Manhattan,Yorkville West,Yellow Zone,manhattan_ues,Upper East Side,Manhattan
+264,Unknown,N/A,N/A,special_unassigned,Unknown / Outside NYC,Non-Geographic
+265,N/A,Outside of NYC,N/A,special_unassigned,Unknown / Outside NYC,Non-Geographic
