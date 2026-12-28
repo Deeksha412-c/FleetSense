@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup lint test run models features export eda all
+.PHONY: help setup lint test run models validate features baseline train export eda all
 
 help:  ## Show this list of commands
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -19,8 +19,17 @@ run:  ## Download, validate and load 12 months of trips
 models:  ## Build the warehouse tables
 	uv run python -m fleetsense.models
 
-features:  ## Build the zone-hour feature table from Parquet via DuckDB
+validate:  ## Run pre-feature data-quality checks, quarantine bad rows, and log counts
+	uv run python -m fleetsense.validation --start 2025-01 --count 12
+
+features:  ## Validate raw Parquet and build the zone-hour feature table via DuckDB
 	uv run python -m fleetsense.features --start 2025-01 --count 12
+
+baseline:  ## Score seasonal-naive baseline across rolling-origin folds and log to MLflow
+	uv run python -m fleetsense.baseline
+
+train:  ## Train LightGBM and statsmodels models, compare vs seasonal-naive, log to MLflow
+	uv run python -m fleetsense.train
 
 export:  ## Export dashboard aggregates
 	uv run python -m fleetsense.export

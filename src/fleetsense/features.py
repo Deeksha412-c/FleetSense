@@ -21,9 +21,10 @@ from pathlib import Path
 import duckdb
 from pandas.tseries.holiday import USFederalHolidayCalendar
 
-from fleetsense.config import DATA_DIR, DB_PATH, FEATURES_PATH
+from fleetsense.config import DATA_DIR, DB_PATH, FEATURES_PATH, REPORTS_TABLES_DIR
 from fleetsense.download import download_month, download_zones
 from fleetsense.pipeline import SCHEMA, months_range
+from fleetsense.validation import DEFAULT_MAX_QUARANTINE_RATE, validate_raw_trips
 
 log = logging.getLogger("fleetsense")
 
@@ -395,9 +396,29 @@ def build_feature_table(
     drop_warmup: bool = False,
     start_hour: datetime | None = None,
     end_hour: datetime | None = None,
+    max_quarantine_rate: float = DEFAULT_MAX_QUARANTINE_RATE,
+    validation_summary_csv: Path | str | None = None,
 ) -> dict[str, int | float]:
-    """Build the full zone-hour feature table from Parquet files via DuckDB."""
+    """Validate raw Parquet files, then build the zone-hour feature table via DuckDB."""
     t0 = time.perf_counter()
+    # Hard data-quality gate: quarantines failing rows and stops pipeline on failure
+    val_result = validate_raw_trips(
+        parquet_paths=parquet_paths,
+        zones_csv=zones_csv,
+        db_path=db_path,
+        max_quarantine_rate=max_quarantine_rate,
+        step="validate_before_features",
+        summary_csv=validation_summary_csv,
+    )
+    log.info(
+        "validation_passed source=%s rows_in=%d rows_out=%d rows_quarantined=%d rate=%.4f",
+        val_result["source_month"],
+        val_result["rows_in"],
+        val_result["rows_out"],
+        val_result["rows_quarantined"],
+        val_result["quarantine_rate"],
+    )
+
     con = duckdb.connect()
     try:
         stats = build_hourly_spine(
@@ -496,6 +517,12 @@ def main() -> None:
     ap.add_argument("--no-db", action="store_true", help="skip writing to DuckDB")
     ap.add_argument("--drop-warmup", action="store_true", help="drop rows with incomplete 4w windows")
     ap.add_argument("--no-download", action="store_true", help="fail if raw files are not local")
+    ap.add_argument(
+        "--max-quarantine-rate",
+        type=float,
+        default=DEFAULT_MAX_QUARANTINE_RATE,
+        help="stop pipeline if quarantined row share exceeds this limit",
+    )
     args = ap.parse_args()
 
     months = [args.month] if args.month else months_range(args.start, args.count)
@@ -507,6 +534,8 @@ def main() -> None:
         out_parquet=args.out,
         db_path=None if args.no_db else args.db,
         drop_warmup=args.drop_warmup,
+        max_quarantine_rate=args.max_quarantine_rate,
+        validation_summary_csv=REPORTS_TABLES_DIR / "validation_quarantine_summary.csv",
     )
     log.info("features_built %s", summary)
     print(
