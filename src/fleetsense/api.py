@@ -58,6 +58,25 @@ def create_app(
             )
         return eng
 
+    @app.get("/", tags=["meta"])
+    def root() -> dict[str, Any]:
+        return {
+            "service": "FleetSense Prediction API",
+            "version": "2.0.0",
+            "docs": "/docs",
+            "openapi": "/openapi.json",
+            "endpoints": {
+                "health": "/health",
+                "version": "/version",
+                "zones": "/zones",
+                "districts": "/districts",
+                "zone_forecast": "/forecasts/161",
+                "zone_shifts": "/forecasts/161/shifts",
+                "district_forecast": "/forecasts/districts/manhattan_midtown",
+                "district_shifts": "/forecasts/districts/manhattan_midtown/shifts",
+            },
+        }
+
     @app.get("/health", tags=["meta"])
     def health() -> dict[str, Any]:
         eng = state["engine"]

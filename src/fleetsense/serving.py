@@ -128,7 +128,7 @@ def build_serving_bundle(
         "model_name": model_name,
         "model_version": "v2.0.0",
         "mlflow_run_id": mlflow_run_id,
-        "model_path": str(mod_path),
+        "model_path": mod_path.as_posix(),
         "data_version": f"tlc-yellow-{min_ts.strftime('%Y-%m')}..{max_ts.strftime('%Y-%m')}",
         "total_trips": int(total_trips),
         "trained_through": trained_through.isoformat(),
@@ -158,7 +158,8 @@ class ForecastEngine:
     ) -> None:
         sdir = Path(serving_dir)
         self.meta: dict[str, Any] = json.loads((sdir / "metadata.json").read_text(encoding="utf-8"))
-        self.booster = lgb.Booster(model_file=self.meta["model_path"])
+        model_path_str = self.meta["model_path"].replace("\\", "/")
+        self.booster = lgb.Booster(model_file=model_path_str)
         self.districts_df = load_district_mapping(district_map_path)
         self.zones_by_id: dict[int, dict[str, Any]] = {}
         self.district_zones: dict[str, list[int]] = {}

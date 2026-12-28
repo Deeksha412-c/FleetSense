@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fleetsense-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      # Set SERVING_BUNDLE_URL in the Render dashboard (runtime env var, sync: false) to a
+      # GitHub Release tarball containing data/models/lgbm_l1_fold_4.txt and data/serving/*.
+      - key: SERVING_BUNDLE_URL
+        sync: false
