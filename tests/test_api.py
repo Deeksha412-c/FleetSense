@@ -85,6 +85,30 @@ def _create_mini_serving_bundle(tmp_path):
         mlflow_run_id="test-run-id",
         model_name="lgbm_l1",
     )
+    # Write a minimal shift interval calibration file so /shifts endpoints are exercised
+    (sdir / "shift_intervals.json").write_text(
+        """{
+            "model_name": "lgbm_l1",
+            "interval_level": 0.80,
+            "calibration_method": "split_conformal_signed_residuals",
+            "calibration_folds": ["fold_1"],
+            "backtest_zone_coverage_pct": 80.5,
+            "backtest_district_coverage_pct": 79.2,
+            "zone_calibrator": {
+                "global": [-5.0, 7.0],
+                "by_shift": {},
+                "by_group": {},
+                "by_group_shift": {}
+            },
+            "district_calibrator": {
+                "global": [-10.0, 12.0],
+                "by_shift": {},
+                "by_group": {},
+                "by_group_shift": {}
+            }
+        }""",
+        encoding="utf-8",
+    )
     return sdir, map_csv
 
 
@@ -129,7 +153,33 @@ def test_api_returns_both_zone_and_district_views_and_reconciles(tmp_path):
         assert client.get("/forecasts/abc").status_code == 422
         assert client.get("/forecasts/10?horizon_hours=0").status_code == 422
         assert client.get("/forecasts/10?horizon_hours=169").status_code == 422
-        assert "/openapi.json" and client.get("/openapi.json").status_code == 200
+        # CR-2 shift endpoints (zone + district)
+        zs = client.get("/forecasts/10/shifts?horizon_shifts=6")
+        assert zs.status_code == 200
+        zs_data = zs.json()
+        assert len(zs_data["shifts"]) == 6
+        assert zs_data["prediction_interval"]["level"] == 0.8
+        for sh in zs_data["shifts"]:
+            assert 0.0 <= sh["interval_lower"] <= sh["interval_upper"]
+
+        ds = client.get("/forecasts/districts/manhattan_midtown/shifts?horizon_shifts=6")
+        assert ds.status_code == 200
+        ds_data = ds.json()
+        assert len(ds_data["shifts"]) == 6
+        assert ds_data["n_zones"] == 2
+        for sh in ds_data["shifts"]:
+            assert 0.0 <= sh["interval_lower"] <= sh["interval_upper"]
+
+        assert client.get("/forecasts/999/shifts").status_code == 404
+        assert client.get("/forecasts/10/shifts?horizon_shifts=0").status_code == 422
+        assert client.get("/forecasts/10/shifts?horizon_shifts=43").status_code == 422
+
+        # OpenAPI schema lists both shift endpoints
+        oa = client.get("/openapi.json")
+        assert oa.status_code == 200
+        paths = oa.json()["paths"]
+        assert "/forecasts/{zone_id}/shifts" in paths
+        assert "/forecasts/districts/{district_id}/shifts" in paths
 
 
 def test_api_returns_503_when_model_bundle_missing(tmp_path):

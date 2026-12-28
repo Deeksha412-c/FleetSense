@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup lint test run models validate features baseline train districts evaluate serve-prep serve export eda all
+.PHONY: help setup lint test run models validate features baseline train districts shifts evaluate serve-prep serve export eda all
 
 help:  ## Show this list of commands
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -33,6 +33,9 @@ train:  ## Train LightGBM and statsmodels models, compare vs seasonal-naive, log
 
 districts:  ## Materialize courier district tables and rolled-up forecast evaluation
 	uv run python -m fleetsense.districts
+
+shifts:  ## Evaluate CR-2 4-hour shift forecasts, conformal intervals, and coverage
+	uv run python -m fleetsense.shifts
 
 evaluate:  ## Generate segmented evaluation report with losing segments named
 	uv run python -m fleetsense.evaluate

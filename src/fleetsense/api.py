@@ -77,7 +77,7 @@ def create_app(
     def version() -> dict[str, Any]:
         eng = _require_engine()
         m = eng.meta
-        return {
+        out: dict[str, Any] = {
             "api_version": m["api_version"],
             "model_name": m["model_name"],
             "model_version": m["model_version"],
@@ -88,7 +88,13 @@ def create_app(
             "timezone": m["timezone"],
             "n_zones": len(eng.zones_by_id),
             "n_districts": len(eng.district_zones),
+            "shifts_enabled": eng.shift_bundle is not None,
         }
+        if eng.shift_bundle is not None:
+            out["interval_level"] = eng.shift_bundle["interval_level"]
+            out["backtest_zone_coverage_pct"] = eng.shift_bundle["backtest_zone_coverage_pct"]
+            out["backtest_district_coverage_pct"] = eng.shift_bundle["backtest_district_coverage_pct"]
+        return out
 
     @app.get("/zones", tags=["reference"])
     def list_zones() -> dict[str, Any]:
@@ -111,13 +117,42 @@ def create_app(
         ]
         return {"count": len(items), "districts": items}
 
-    # IMPORTANT: register /forecasts/districts/{district_id} before /forecasts/{zone_id}
+    # IMPORTANT: register specific /shifts and /districts routes before /forecasts/{zone_id}
+    @app.get("/forecasts/districts/{district_id}/shifts", tags=["shifts"])
+    def forecast_district_shifts(
+        district_id: str,
+        horizon_shifts: int = Query(default=42, ge=1, le=42),
+        origin_time: str | None = Query(default=None),
+    ) -> dict[str, Any]:
+        eng = _require_engine()
+        if eng.shift_bundle is None:
+            raise HTTPException(
+                status_code=503,
+                detail="Shift interval calibration bundle is missing. Run `make shifts` first.",
+            )
+        if district_id not in eng.district_zones:
+            valid = ", ".join(sorted(eng.district_zones))
+            raise HTTPException(
+                status_code=404,
+                detail=f"Unknown district_id '{district_id}'. Valid IDs: {valid}.",
+            )
+        try:
+            origin = eng.resolve_origin(origin_time)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return eng.predict_district_shifts(
+            district_id=district_id,
+            origin=origin,
+            horizon_shifts=horizon_shifts,
+        )
+
     @app.get("/forecasts/districts/{district_id}", tags=["forecasts"])
     def forecast_district(
         district_id: str,
         horizon_hours: int = Query(default=168, ge=1, le=168),
         origin_time: str | None = Query(default=None),
         include_zones: bool = Query(default=True),
+        include_shifts: bool = Query(default=True),
     ) -> dict[str, Any]:
         eng = _require_engine()
         if district_id not in eng.district_zones:
@@ -130,11 +165,42 @@ def create_app(
             origin = eng.resolve_origin(origin_time)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
-        return eng.predict_district(
+        res = eng.predict_district(
             district_id=district_id,
             origin=origin,
             horizon_hours=horizon_hours,
             include_zones=include_zones,
+        )
+        if not include_shifts:
+            res.pop("shifts", None)
+            res.pop("prediction_interval", None)
+        return res
+
+    @app.get("/forecasts/{zone_id}/shifts", tags=["shifts"])
+    def forecast_zone_shifts(
+        zone_id: int,
+        horizon_shifts: int = Query(default=42, ge=1, le=42),
+        origin_time: str | None = Query(default=None),
+    ) -> dict[str, Any]:
+        eng = _require_engine()
+        if eng.shift_bundle is None:
+            raise HTTPException(
+                status_code=503,
+                detail="Shift interval calibration bundle is missing. Run `make shifts` first.",
+            )
+        if zone_id not in eng.zones_by_id:
+            raise HTTPException(
+                status_code=404,
+                detail=f"zone_id {zone_id} not found in dim_zones (valid range: 1-265).",
+            )
+        try:
+            origin = eng.resolve_origin(origin_time)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return eng.predict_zone_shifts(
+            zone_id=zone_id,
+            origin=origin,
+            horizon_shifts=horizon_shifts,
         )
 
     @app.get("/forecasts/{zone_id}", tags=["forecasts"])
@@ -143,6 +209,7 @@ def create_app(
         horizon_hours: int = Query(default=168, ge=1, le=168),
         origin_time: str | None = Query(default=None),
         include_district_view: bool = Query(default=True),
+        include_shifts: bool = Query(default=True),
     ) -> dict[str, Any]:
         eng = _require_engine()
         if zone_id not in eng.zones_by_id:
@@ -176,6 +243,9 @@ def create_app(
             "hourly": zres["hourly"],
             "warnings": zres["warnings"],
         }
+        if include_shifts and "shifts" in zres:
+            payload["shifts"] = zres["shifts"]
+            payload["prediction_interval"] = zres["prediction_interval"]
         if include_district_view:
             dres = eng.predict_district(
                 district_id=zres["district_id"],

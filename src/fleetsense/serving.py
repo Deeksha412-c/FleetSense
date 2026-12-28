@@ -28,6 +28,12 @@ from fleetsense.features import (
     get_us_dst_dates,
     get_us_public_holidays,
 )
+from fleetsense.shifts import (
+    SHIFT_INTERVALS_PATH,
+    SHIFT_LABELS,
+    assign_shift_id,
+    lookup_quantile,
+)
 from fleetsense.splits import assign_zone_tiers
 from fleetsense.train import CATEGORICAL_COLS, FEATURE_COLS
 
@@ -211,6 +217,10 @@ class ForecastEngine:
             tuple[str, int], dict[int, tuple[np.ndarray, np.ndarray, list[pd.Timestamp]]]
         ] = {}
         self._district_cache: dict[tuple[str, int, str], tuple[np.ndarray, np.ndarray, list[pd.Timestamp]]] = {}
+        self.shift_bundle: dict[str, Any] | None = None
+        intervals_file = sdir / Path(SHIFT_INTERVALS_PATH).name
+        if intervals_file.exists():
+            self.shift_bundle = json.loads(intervals_file.read_text(encoding="utf-8"))
         self._warm_cache(self.default_origin, 168)
 
     def _warm_cache(
@@ -399,6 +409,127 @@ class ForecastEngine:
             out[zid] = (big_preds[sl], baselines[i], target_times)
         return out
 
+    def _build_shift_forecasts(
+        self,
+        times: list[pd.Timestamp],
+        preds: np.ndarray,
+        baseline: np.ndarray,
+        group_val: str,
+        is_district: bool = False,
+    ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        if self.shift_bundle is None:
+            raise RuntimeError("Shift interval calibration bundle is not loaded.")
+        cal = (
+            self.shift_bundle["district_calibrator"]
+            if is_district
+            else self.shift_bundle["zone_calibrator"]
+        )
+        level = float(self.shift_bundle["interval_level"])
+        # Group into complete calendar-aligned 4-hour shift blocks (S1..S6)
+        buckets: dict[tuple[str, str], list[int]] = {}
+        for idx, ts in enumerate(times):
+            key = (ts.strftime("%Y-%m-%d"), assign_shift_id(ts.hour))
+            buckets.setdefault(key, []).append(idx)
+
+        shifts: list[dict[str, Any]] = []
+        for (service_date, sid) in sorted(buckets):
+            idxs = buckets[(service_date, sid)]
+            if len(idxs) != 4:
+                continue  # skip incomplete trailing partial block on custom horizon_hours
+            p_sum = float(np.sum(preds[idxs]))
+            b_sum = float(np.sum(baseline[idxs]))
+            q_lo, q_hi = lookup_quantile(cal, group_val, sid)
+            lo = max(0.0, p_sum + q_lo)
+            hi = max(lo, p_sum + q_hi)
+            start_ts = times[idxs[0]]
+            end_ts = start_ts + timedelta(hours=4)
+            shifts.append(
+                {
+                    "service_date": service_date,
+                    "shift_id": sid,
+                    "shift_label": SHIFT_LABELS[sid],
+                    "shift_start": start_ts.isoformat(),
+                    "shift_end": end_ts.isoformat(),
+                    "predicted_trips": round(p_sum, 2),
+                    "baseline_trips": round(b_sum, 2),
+                    "interval_lower": round(lo, 2),
+                    "interval_upper": round(hi, 2),
+                    "interval_level": level,
+                }
+            )
+        meta = {
+            "level": level,
+            "calibration_method": self.shift_bundle["calibration_method"],
+            "calibration_folds": self.shift_bundle["calibration_folds"],
+            "backtest_empirical_coverage_pct": (
+                self.shift_bundle["backtest_district_coverage_pct"]
+                if is_district
+                else self.shift_bundle["backtest_zone_coverage_pct"]
+            ),
+        }
+        return shifts, meta
+
+    def predict_zone_shifts(
+        self, zone_id: int, origin: pd.Timestamp, horizon_shifts: int = 42
+    ) -> dict[str, Any]:
+        horizon_hours = horizon_shifts * 4
+        preds, baseline, times = self._get_horizon_batch(origin, horizon_hours)[zone_id]
+        preds = preds[:horizon_hours]
+        baseline = baseline[:horizon_hours]
+        times = times[:horizon_hours]
+        tier = self.zones_by_id[zone_id]["zone_tier"]
+        shifts, interval_meta = self._build_shift_forecasts(
+            times, preds, baseline, group_val=tier, is_district=False
+        )
+        return {
+            **self.zones_by_id[zone_id],
+            "forecast_origin": origin.isoformat(),
+            "horizon_shifts": len(shifts),
+            "timezone": self.meta["timezone"],
+            "model_name": self.meta["model_name"],
+            "model_version": self.meta["model_version"],
+            "mlflow_run_id": self.meta["mlflow_run_id"],
+            "data_version": self.meta["data_version"],
+            "baseline_name": "seasonal_naive_168h",
+            "prediction_interval": interval_meta,
+            "shifts": shifts,
+            "warnings": self.zone_warnings(zone_id),
+        }
+
+    def predict_district_shifts(
+        self, district_id: str, origin: pd.Timestamp, horizon_shifts: int = 42
+    ) -> dict[str, Any]:
+        horizon_hours = horizon_shifts * 4
+        self._get_horizon_batch(origin, horizon_hours)
+        d_pred, d_base, times = self._district_cache[(origin.isoformat(), 168, district_id)]
+        d_pred = d_pred[:horizon_hours]
+        d_base = d_base[:horizon_hours]
+        times = times[:horizon_hours]
+        shifts, interval_meta = self._build_shift_forecasts(
+            times, d_pred, d_base, group_val=district_id, is_district=True
+        )
+        warnings = (
+            ["This district contains non-geographic TLC zones (264 Unknown, 265 Outside NYC)."]
+            if district_id == "special_unassigned"
+            else []
+        )
+        return {
+            **self.district_meta[district_id],
+            "n_zones": len(self.district_zones[district_id]),
+            "zone_ids": self.district_zones[district_id],
+            "forecast_origin": origin.isoformat(),
+            "horizon_shifts": len(shifts),
+            "timezone": self.meta["timezone"],
+            "model_name": self.meta["model_name"],
+            "model_version": self.meta["model_version"],
+            "mlflow_run_id": self.meta["mlflow_run_id"],
+            "data_version": self.meta["data_version"],
+            "baseline_name": "seasonal_naive_168h",
+            "prediction_interval": interval_meta,
+            "shifts": shifts,
+            "warnings": warnings,
+        }
+
     def predict_zone(
         self, zone_id: int, origin: pd.Timestamp, horizon_hours: int = 168
     ) -> dict[str, Any]:
@@ -415,11 +546,18 @@ class ForecastEngine:
             }
             for step, (ts, p, b) in enumerate(zip(times, preds, baseline, strict=True), start=1)
         ]
-        return {
+        result: dict[str, Any] = {
             **self.zones_by_id[zone_id],
             "hourly": hourly,
             "warnings": self.zone_warnings(zone_id),
         }
+        if self.shift_bundle is not None:
+            shifts, interval_meta = self._build_shift_forecasts(
+                times, preds, baseline, group_val=self.zones_by_id[zone_id]["zone_tier"], is_district=False
+            )
+            result["shifts"] = shifts
+            result["prediction_interval"] = interval_meta
+        return result
 
     def predict_district(
         self,
@@ -500,6 +638,12 @@ class ForecastEngine:
         }
         if include_zones:
             result["zones"] = zone_payloads
+        if self.shift_bundle is not None:
+            shifts, interval_meta = self._build_shift_forecasts(
+                times, dist_pred, dist_base, group_val=district_id, is_district=True
+            )
+            result["shifts"] = shifts
+            result["prediction_interval"] = interval_meta
         return result
 
 
