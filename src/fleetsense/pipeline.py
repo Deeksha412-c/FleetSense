@@ -4,7 +4,6 @@ import re
 import time
 from datetime import UTC, datetime
 
-
 import duckdb
 import pandera.pandas as pa
 
